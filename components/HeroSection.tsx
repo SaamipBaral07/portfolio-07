@@ -6,20 +6,44 @@ import Image from "next/image";
 
 export default function HeroSection() {
   const [typedText, setTypedText] = useState("");
-  const fullText = "Full Stack Developer";
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const titles = [
+    "Full Stack Developer",
+    "UI/UX Designer",
+    "Project Manager",
+  ];
 
   useEffect(() => {
-    let index = 0;
-    const timer = setInterval(() => {
-      if (index <= fullText.length) {
-        setTypedText(fullText.substring(0, index));
-        index++;
-      } else {
-        clearInterval(timer);
+    let charIndex = 0;
+    let isDeleting = false;
+    let timer: NodeJS.Timeout;
+
+    const type = () => {
+      const currentTitle = titles[currentIndex];
+      
+      if (!isDeleting && charIndex <= currentTitle.length) {
+        setTypedText(currentTitle.substring(0, charIndex));
+        charIndex++;
+        timer = setTimeout(type, 100);
+      } else if (!isDeleting && charIndex > currentTitle.length) {
+        timer = setTimeout(() => {
+          isDeleting = true;
+          type();
+        }, 2000);
+      } else if (isDeleting && charIndex > 0) {
+        setTypedText(currentTitle.substring(0, charIndex - 1));
+        charIndex--;
+        timer = setTimeout(type, 50);
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        setCurrentIndex((prev) => (prev + 1) % titles.length);
+        timer = setTimeout(type, 500);
       }
-    }, 100);
-    return () => clearInterval(timer);
-  }, []);
+    };
+
+    type();
+    return () => clearTimeout(timer);
+  }, [currentIndex]);
 
   return (
     <section id="home" className="hero-refined">
