@@ -28,7 +28,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#050810] pt-24 pb-6 overflow-hidden border-t border-white/5 z-20">
+    <footer className="relative bg-[#050810] pt-24 overflow-hidden border-t border-white/5 z-20">
       {/* Background glowing blob */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-48 bg-gradient-to-r from-[#2dd4bf] to-[#8b5cf6] opacity-[0.03] blur-[100px] pointer-events-none" />
 
@@ -36,7 +36,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 pb-16">
           
           {/* Brand & Intro (Takes up more space on wide screens) */}
-          <div className="md:col-span-12 lg:col-span-5 flex flex-col items-start">
+          <div className="md:col-span-12 lg:col-span-6 flex flex-col items-start pr-0 lg:pr-12">
             <motion.a
               href="#home"
               onClick={(e) => {
@@ -54,7 +54,7 @@ export default function Footer() {
                 Pandey
               </span>
             </motion.a>
-            <p className="text-white/50 text-[15px] leading-[1.8] max-w-sm mb-8">
+            <p className="text-white/50 text-[15px] leading-[1.9] max-w-lg mb-12 relative">
               A passionate Full Stack Developer and IT Enthusiast engineering immersive digital experiences. Let's sculpt the future of the web together.
             </p>
 
@@ -119,15 +119,12 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Spacer */}
-          <div className="hidden lg:block lg:col-span-3"></div>
-
           {/* Navigation Links */}
-          <div className="md:col-span-4 lg:col-span-2">
-            <h4 className="text-[13px] font-extrabold text-white tracking-[0.2em] uppercase mb-6">
+          <div className="md:col-span-6 lg:col-span-3 flex flex-col lg:items-start lg:pl-12">
+            <h4 className="text-[13px] font-extrabold text-white tracking-[0.2em] uppercase mb-8">
               Navigation
             </h4>
-            <ul className="flex flex-col gap-4">
+            <ul className="flex flex-col gap-6">
               {footerLinks.navigation.map((link) => (
                 <li key={link.href}>
                   <a
@@ -146,11 +143,11 @@ export default function Footer() {
           </div>
 
           {/* More Links */}
-          <div className="md:col-span-4 lg:col-span-2">
-            <h4 className="text-[13px] font-extrabold text-white tracking-[0.2em] uppercase mb-6">
+          <div className="md:col-span-6 lg:col-span-3 flex flex-col lg:items-start lg:pl-4">
+            <h4 className="text-[13px] font-extrabold text-white tracking-[0.2em] uppercase mb-8">
               More
             </h4>
-            <ul className="flex flex-col gap-4">
+            <ul className="flex flex-col gap-6">
               {footerLinks.more.map((link) => (
                 <li key={link.href}>
                   <a
@@ -168,13 +165,15 @@ export default function Footer() {
             </ul>
           </div>
         </div>
+      </div>
 
-        {/* Bottom bar */}
-        <div className="pt-8 mt-4 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-6">
-          <p className="text-[13px] font-medium text-white/30 tracking-wide text-center md:text-left">
+      {/* Absolute Bottom Strip */}
+      <div className="w-full bg-[#020408] py-6 border-t border-white/5 mt-16 mt-auto">
+        <div className="about-container flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-[13px] font-medium text-white/40 tracking-wide text-center md:text-left">
             © {currentYear} Suraj Pandey. All rights reserved.
           </p>
-          <div className="flex items-center gap-2 text-[13px] font-medium text-white/30 tracking-wide bg-white/5 px-4 py-2 rounded-full">
+          <div className="flex items-center gap-2 text-[13px] font-medium text-white/40 tracking-wide">
             <span>Developed by</span>
             <motion.span 
               className="text-pink-500 inline-block"
@@ -183,7 +182,7 @@ export default function Footer() {
             >
               ♥
             </motion.span>
-            <span>Samip Baral</span>
+            <span className="text-white/80 font-bold">Samip Baral</span>
           </div>
         </div>
       </div>

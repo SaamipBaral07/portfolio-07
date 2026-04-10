@@ -104,93 +104,82 @@ function TimelineColumn({
   const isTeal = accent === "teal";
   const dotColor = isTeal ? "#2dd4bf" : "#a78bfa";
   const dotGlow = isTeal
-    ? "0 0 0 4px rgba(45,212,191,0.15), 0 0 16px rgba(45,212,191,0.4)"
-    : "0 0 0 4px rgba(167,139,250,0.15), 0 0 16px rgba(167,139,250,0.4)";
+    ? "0 0 0 4px rgba(45,212,191,0.15), 0 0 16px rgba(45,212,191,0.35)"
+    : "0 0 0 4px rgba(167,139,250,0.15), 0 0 16px rgba(167,139,250,0.35)";
   const lineGradient = isTeal
-    ? "linear-gradient(to bottom, rgba(45,212,191,0.6), rgba(45,212,191,0.15), rgba(255,255,255,0.02))"
-    : "linear-gradient(to bottom, rgba(167,139,250,0.6), rgba(167,139,250,0.15), rgba(255,255,255,0.02))";
-  const badgeBg = isTeal ? "rgba(45,212,191,0.1)" : "rgba(167,139,250,0.1)";
-  const badgeBorder = isTeal ? "rgba(45,212,191,0.3)" : "rgba(167,139,250,0.3)";
+    ? "linear-gradient(to bottom, rgba(45,212,191,0.5), rgba(45,212,191,0.15), rgba(255,255,255,0.04))"
+    : "linear-gradient(to bottom, rgba(167,139,250,0.5), rgba(167,139,250,0.15), rgba(255,255,255,0.04))";
+  const badgeBg = isTeal ? "rgba(45,212,191,0.08)" : "rgba(167,139,250,0.08)";
+  const badgeBorder = isTeal ? "rgba(45,212,191,0.25)" : "rgba(167,139,250,0.25)";
   const badgeText = isTeal ? "#2dd4bf" : "#c4b5fd";
   const subText = isTeal ? "#2dd4bf" : "#c4b5fd";
 
   return (
     /* Outer container — relative so the vertical line can stretch full height */
-    <div className="relative mt-12 block">
-      {/* Vertical line extends up to perfectly hit the center of the header icon */}
+    <div className="relative">
+      {/* Vertical line — sits behind cards, spans from top-dot to bottom */}
       <div
-        className="absolute bottom-0 w-[2px]"
-        style={{ top: "-48px", left: "19px", background: lineGradient }}
+        className="absolute top-0 bottom-0 w-0.5"
+        style={{ left: "19px", background: lineGradient }}
       />
 
-      <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-5">
         {items.map((item, index) => (
           <motion.div
             key={index}
             className="relative"
-            style={{ paddingLeft: "56px" }} /* ← fixed left indent for all content */
+            style={{ paddingLeft: "52px" }} /* ← fixed left indent for all content */
             initial={{ opacity: 0, x: isTeal ? -20 : 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.15, duration: 0.5 }}
           >
-            {/* Timeline dot — centred on the vertical line at left:19px, width:16px → left:12px */}
+            {/* Timeline dot — centred on the vertical line at left:19px, width:16px → left:11px */}
             <div
               className="absolute"
               style={{
-                left: "12px",
-                top: "32px",
+                left: "11px",
+                top: "22px",
                 width: "16px",
                 height: "16px",
                 borderRadius: "50%",
                 backgroundColor: dotColor,
                 boxShadow: dotGlow,
-                border: "3px solid #050810",
                 zIndex: 10,
               }}
             />
 
             {/* Card */}
             <div
-              className="group relative overflow-hidden rounded-3xl transition-all duration-300 hover:-translate-y-1 hover:translate-x-1"
+              className="rounded-2xl p-5 transition-all duration-300 hover:translate-x-1"
               style={{
-                padding: "24px 28px",
-                background: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.08)",
-                boxShadow: "0 10px 30px -15px rgba(0,0,0,0.5)",
+                background: "rgba(255,255,255,0.02)",
+                border: "1px solid rgba(255,255,255,0.07)",
               }}
               onMouseEnter={(e) => {
                 (e.currentTarget as HTMLDivElement).style.background =
-                  "rgba(255,255,255,0.05)";
+                  "rgba(255,255,255,0.04)";
                 (e.currentTarget as HTMLDivElement).style.borderColor =
-                  "rgba(255,255,255,0.15)";
+                  "rgba(255,255,255,0.12)";
               }}
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLDivElement).style.background =
-                  "rgba(255,255,255,0.03)";
+                  "rgba(255,255,255,0.02)";
                 (e.currentTarget as HTMLDivElement).style.borderColor =
-                  "rgba(255,255,255,0.08)";
+                  "rgba(255,255,255,0.07)";
               }}
             >
-              {/* Subtle accent glow on hover inside the card */}
-              <div 
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                style={{
-                  background: `radial-gradient(400px circle at 0% 0%, ${isTeal ? 'rgba(45,212,191,0.08)' : 'rgba(167,139,250,0.08)'}, transparent 70%)`
-                }}
-              />
-              
               {/* Title row */}
-              <div className="flex flex-wrap items-start justify-between gap-3 mb-4 relative z-10 w-full">
+              <div className="flex items-start justify-between gap-4 mb-2">
                 <h4
-                  className="font-bold text-white leading-snug tracking-wide"
-                  style={{ fontSize: "18px", wordBreak: "break-word" }}
+                  className="font-semibold text-white leading-snug"
+                  style={{ fontSize: "16px" }}
                 >
                   {item.title}
                 </h4>
                 {/* Date badge — nowrap + shrink-0 prevents truncation */}
                 <span
-                  className="shrink-0 rounded-full px-3 py-1 text-xs font-semibold tracking-wider"
+                  className="shrink-0 rounded-full px-3 py-1 text-xs font-medium"
                   style={{
                     whiteSpace: "nowrap",
                     background: badgeBg,
@@ -205,17 +194,16 @@ function TimelineColumn({
               {/* Current badge */}
               {item.isCurrent && (
                 <div
-                  className="inline-flex items-center gap-2 rounded-full px-3 py-1 mb-4 uppercase tracking-widest font-bold relative z-10"
+                  className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 mb-2.5 uppercase tracking-wider font-bold"
                   style={{
                     fontSize: "10px",
-                    background: "rgba(74,222,128,0.15)",
-                    border: "1px solid rgba(74,222,128,0.3)",
+                    background: "rgba(74,222,128,0.1)",
+                    border: "1px solid rgba(74,222,128,0.25)",
                     color: "#4ade80",
-                    boxShadow: "0 0 10px rgba(74,222,128,0.1)",
                   }}
                 >
                   <span
-                    className="animate-[pulse_2s_ease-in-out_infinite] rounded-full"
+                    className="animate-pulse rounded-full"
                     style={{
                       width: "6px",
                       height: "6px",
@@ -229,17 +217,17 @@ function TimelineColumn({
 
               {/* Institution / Company */}
               <div
-                className="flex items-center gap-2 mb-4 relative z-10"
-                style={{ fontSize: "14px", color: subText }}
+                className="flex items-center gap-1.5 mb-3"
+                style={{ fontSize: "13px", color: subText }}
               >
-                <MapPin size={14} strokeWidth={2.5} style={{ flexShrink: 0 }} />
-                <span className="font-medium">{item.sub}</span>
+                <MapPin size={12} strokeWidth={2} style={{ flexShrink: 0 }} />
+                <span>{item.sub}</span>
               </div>
 
               {/* Description */}
               <p
-                className="leading-relaxed relative z-10"
-                style={{ fontSize: "15px", color: "rgba(255,255,255,0.7)" }}
+                className="leading-relaxed"
+                style={{ fontSize: "14px", color: "rgba(255,255,255,0.55)" }}
               >
                 {item.description}
               </p>
@@ -270,7 +258,11 @@ export default function ResumeSection() {
   }));
 
   return (
-    <section id="resume" className="relative bg-[#050810] overflow-hidden">
+    <section
+      id="resume"
+      className="relative bg-[#050810] overflow-visible"
+      style={{ padding: "80px 80px 100px" }}
+    >
       {/* Atmospheric background */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -284,66 +276,108 @@ export default function ResumeSection() {
         }}
       />
 
-      <div className="about-container">
+      <div className="relative z-10 max-w-[1400px] mx-auto">
         {/* ── Section Header ── */}
         <FadeInWhenVisible>
-          <div className="about-subblock mb-16">
-            {/* Section Label - Pill Badge */}
-            <div className="about-section-label-pill">// 03 RESUME</div>
-
-            {/* Section Header */}
-            <div className="skills-header-v2">
-              <h2 className="skills-heading-v2">
-                <span className="skills-heading-my">My </span>
-                <span className="skills-heading-gradient-v2">Resume</span>
-              </h2>
-              <p className="skills-subtitle-v2">
-                My professional journey, education and experience
-              </p>
-              {/* Decorative Rule */}
-              <div className="skills-decorative-rule" />
+          <div className="text-center mb-16">
+            <div
+              className="inline-block uppercase font-semibold rounded-full px-4 py-1 mb-6"
+              style={{
+                fontSize: "11px",
+                letterSpacing: "0.2em",
+                color: "#2dd4bf",
+                background: "rgba(45,212,191,0.08)",
+                border: "1px solid rgba(45,212,191,0.2)",
+              }}
+            >
+              // 03 RESUME
+            </div>
+            <h2 className="mb-4" style={{ fontSize: "48px", lineHeight: 1.1 }}>
+              <span style={{ color: "white", fontWeight: 300 }}>My </span>
+              <span
+                style={{
+                  fontWeight: 800,
+                  background: "linear-gradient(90deg, #2dd4bf, #67e8f9)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                }}
+              >
+                Resume
+              </span>
+            </h2>
+            <p style={{ fontSize: "15px", color: "rgba(255,255,255,0.55)" }}>
+              My professional journey, education and experience
+            </p>
+            {/* Decorative rule */}
+            <div className="flex items-center justify-center gap-3 mt-6">
+              <div
+                style={{
+                  width: "64px",
+                  height: "1px",
+                  background:
+                    "linear-gradient(to right, transparent, rgba(45,212,191,0.5))",
+                }}
+              />
+              <div
+                style={{
+                  width: "8px",
+                  height: "8px",
+                  borderRadius: "50%",
+                  background: "#2dd4bf",
+                }}
+              />
+              <div
+                style={{
+                  width: "64px",
+                  height: "1px",
+                  background:
+                    "linear-gradient(to left, transparent, rgba(45,212,191,0.5))",
+                }}
+              />
             </div>
           </div>
         </FadeInWhenVisible>
 
         {/* ── Two Column Grid ── */}
         <div
-          className="grid grid-cols-1 lg:grid-cols-2 mt-12 lg:mt-20"
-          style={{ gap: "64px", marginBottom: "80px" }}
+          className="grid grid-cols-1 lg:grid-cols-2"
+          style={{ gap: "64px", marginBottom: "48px" }}
         >
           {/* Education */}
           <FadeInWhenVisible direction="left">
-            <div className="relative">
+            <div>
               {/* Column header */}
               <div
-                className="flex items-center gap-5 relative z-10"
+                className="flex items-center gap-3 mb-8"
+                style={{
+                  paddingLeft: "14px",
+                  borderLeft: "2px solid #2dd4bf",
+                }}
               >
                 <div
                   className="flex items-center justify-center rounded-full"
                   style={{
-                    width: "40px",
-                    height: "40px",
-                    background: "rgba(45,212,191,0.15)",
-                    border: "1px solid rgba(45,212,191,0.4)",
+                    width: "36px",
+                    height: "36px",
+                    background: "rgba(45,212,191,0.1)",
                     flexShrink: 0,
-                    boxShadow: "0 0 20px rgba(45,212,191,0.2)",
                   }}
                 >
-                  <GraduationCap size={20} strokeWidth={2} color="#2dd4bf" />
+                  <GraduationCap size={18} strokeWidth={2} color="#2dd4bf" />
                 </div>
                 <div>
                   <h3
-                    className="font-bold text-white tracking-wide leading-none mb-1.5"
-                    style={{ fontSize: "26px" }}
+                    className="font-semibold text-white"
+                    style={{ fontSize: "20px" }}
                   >
                     Education
                   </h3>
                   <p
                     style={{
-                      fontSize: "12px",
-                      color: "rgba(255,255,255,0.4)",
+                      fontSize: "11px",
+                      color: "rgba(255,255,255,0.35)",
                       textTransform: "uppercase",
-                      letterSpacing: "0.15em",
+                      letterSpacing: "0.1em",
                     }}
                   >
                     Academic Background
@@ -357,37 +391,39 @@ export default function ResumeSection() {
 
           {/* Experience */}
           <FadeInWhenVisible direction="right">
-            <div className="relative">
+            <div>
               {/* Column header */}
               <div
-                className="flex items-center gap-5 relative z-10"
+                className="flex items-center gap-3 mb-8"
+                style={{
+                  paddingLeft: "14px",
+                  borderLeft: "2px solid #a78bfa",
+                }}
               >
                 <div
                   className="flex items-center justify-center rounded-full"
                   style={{
-                    width: "40px",
-                    height: "40px",
-                    background: "rgba(167,139,250,0.15)",
-                    border: "1px solid rgba(167,139,250,0.4)",
+                    width: "36px",
+                    height: "36px",
+                    background: "rgba(167,139,250,0.1)",
                     flexShrink: 0,
-                    boxShadow: "0 0 20px rgba(167,139,250,0.2)",
                   }}
                 >
-                  <Briefcase size={20} strokeWidth={2} color="#a78bfa" />
+                  <Briefcase size={18} strokeWidth={2} color="#a78bfa" />
                 </div>
                 <div>
                   <h3
-                    className="font-bold text-white tracking-wide leading-none mb-1.5"
-                    style={{ fontSize: "26px" }}
+                    className="font-semibold text-white"
+                    style={{ fontSize: "20px" }}
                   >
                     Experience
                   </h3>
                   <p
                     style={{
-                      fontSize: "12px",
-                      color: "rgba(255,255,255,0.4)",
+                      fontSize: "11px",
+                      color: "rgba(255,255,255,0.35)",
                       textTransform: "uppercase",
-                      letterSpacing: "0.15em",
+                      letterSpacing: "0.1em",
                     }}
                   >
                     Professional Journey

@@ -41,4 +41,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# AI Assistant Notes
+AGENTS.md
 
